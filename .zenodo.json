@@ -4,7 +4,7 @@
   "description": "Open-science replication archive and interactive RK4 flight simulator accompanying the study submitted to Public Performance & Management Review.",
   "creators": [
     {
-      "name": "Jorge Andrick Parra Valencia, Ivan Taylor, Saroj Koul, Vinotash, Mark",
+      "name": "Jorge Andrick Parra Valencia",
       "affiliation": "Faculty of Engineering, Universidad Autónoma de Bucaramanga (UNAB), Bucaramanga, Colombia"
     }
   ],
@@ -16,5 +16,5 @@
     "RK4 Simulator",
     "Public Performance & Management Review"
   ],
-  "publication_date": "2026-11-28"
+  "publication_date": "2026-11-29"
 }
