@@ -1,6 +1,6 @@
-# La Factura de la Desunión y la Trampa del Indicador — Open Science & Interactive RK4 Simulator
+# The Systemic Opportunity Cost of Ibero-American Fragmentation: A Material-Conserving Model — Open Science & Interactive RK4 Simulator
 
-**Authors:** Jorge Andrick Parra Valencia (Faculty of Engineering, Universidad Autónoma de Bucaramanga (UNAB), Bucaramanga, Colombia)  
+**Authors:** Jorge Andrick Parra Valencia, Ivan Taylor, Saroj Koul, Vinotash, Mark (Faculty of Engineering, Universidad Autónoma de Bucaramanga (UNAB), Bucaramanga, Colombia)  
 **Target Journal:** *Public Performance & Management Review* | **Updated:** 2026-11-28
 
 ## Contents
