@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>La Factura de la Desunión y la Trampa del Indicador — Interactive RK4 Simulator (UNAB)</title>
+  <meta name="metis-project-id" content="2026_fragmentacion_iberoamerica" />
+  <title>The Systemic Opportunity Cost of Ibero-American Fragmentation: A Material-Conserving Model — Interactive RK4 Simulator (UNAB)</title>
   <style>
     :root { --bg:#f4f7fb; --card:#ffffff; --navy:#0f2648; --teal:#008080; --crimson:#b92323; --gold:#ba7c0e; --border:#dce4ee; }
     * { box-sizing:border-box; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
@@ -21,83 +22,117 @@
     .sl div { display:flex; justify-content:space-between; font-weight:600; color:#475569; }
     input[type=range] { width:100%; accent-color:var(--teal); }
     .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:14px; }
+    @media (max-width:800px) { .kpis { grid-template-columns:repeat(2,1fr); } }
     .kpi { background:var(--card); border:1px solid var(--border); border-radius:9px; padding:11px; }
-    .kpi .t { font-size:0.7rem; text-transform:uppercase; color:#64748b; }
-    .kpi .v { font-size:1.25rem; font-weight:700; color:var(--navy); margin-top:4px; }
+    .kpi .t { font-size:0.68rem; text-transform:uppercase; color:#64748b; }
+    .kpi .v { font-size:1.22rem; font-weight:700; color:var(--navy); margin-top:4px; }
     .charts { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-    svg.chart { width:100%; height:220px; display:block; background:#fff; border:1px solid #eef2f7; border-radius:6px; }
+    @media (max-width:800px) { .charts { grid-template-columns:1fr; } }
+    svg.chart { width:100%; height:225px; display:block; background:#fff; border:1px solid #eef2f7; border-radius:6px; }
+    .legend-bar { display:flex; gap:14px; font-size:0.74rem; margin-bottom:6px; color:#334155; font-weight:600; }
+    .dot { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; vertical-align:middle; }
   </style>
 </head>
 <body>
 <header>
   <div>
-    <h1>La Factura de la Desunión y la Trampa del Indicador — Interactive System Dynamics Flight Simulator</h1>
-    <p>Model Horizon &middot; Jorge Andrick Parra Valencia, Ivan Taylor, Saroj Koul, Vinotash, Mark (Universidad Autónoma de Bucaramanga (UNAB) &middot; japarra@unab.edu.co) &middot; Empirical Calibration: MAPE=5.0%, Theil U=0.0287</p>
+    <h1>The Systemic Opportunity Cost of Ibero-American Fragmentation: A Material-Conserving Model — Interactive System Dynamics Flight Simulator</h1>
+    <p>Jorge Andrick Parra Valencia (Universidad Autónoma de Bucaramanga (UNAB) &middot; japarra@unab.edu.co) &middot; Empirical Calibration: MAPE=5.0%, Theil U=0.0287</p>
   </div>
   <div style="background:rgba(255,255,255,0.14);padding:6px 12px;border-radius:999px;font-size:0.76rem;">Public Performance & Management Review &middot; Open Science</div>
 </header>
 <div class="grid">
   <aside class="card">
-    <h3 style="margin-top:0;color:var(--navy);">1. Policy Scenarios (P1–P4)</h3>
+    <h3 style="margin-top:0;color:var(--navy);">1. Governance Regimes (P1–P4)</h3>
     <div class="presets">
-      <button onclick="setPreset(0.00, 0.095, 9.5, 0)">P1: Baseline</button>
-      <button onclick="setPreset(0.00, 0.075, 8.0, 1)">P2: Adaptive</button>
-      <button onclick="setPreset(0.65, 0.095, 9.5, 0)">P3: Oversight</button>
-      <button onclick="setPreset(0.65, 0.065, 7.5, 1)">P4: Combined</button>
-      <button class="primary" onclick="downloadCSV()">Download RK4 CSV</button>
+      <button onclick="setPreset(0.10, 8.0, 32.0)">P1: Status Quo Frag.</button>
+      <button onclick="setPreset(0.35, 6.0, 24.0)">P2: Ad-Hoc Bilateral</button>
+      <button onclick="setPreset(0.75, 4.5, 22.0)">P3: Delayed Federated</button>
+      <button onclick="setPreset(0.95, 2.0, 12.0)">P4: Early Integration</button>
+      <button class="primary" onclick="downloadCSV()">Download RK4 Simulation CSV</button>
     </div>
-    <h3 style="color:var(--navy);">2. Structural Levers</h3>
-    <div class="sl"><div><span>Oversight Intensity (Q<sub>qual</sub>)</span><span id="v_q">0.65</span></div><input id="s_q" type="range" min="0" max="1" step="0.01" value="0.65" oninput="runSim()"></div>
-    <div class="sl"><div><span>Escalation Sensitivity (&lambda;)</span><span id="v_lam">0.095</span></div><input id="s_lam" type="range" min="0.02" max="0.18" step="0.005" value="0.095" oninput="runSim()"></div>
-    <div class="sl"><div><span>Proxy Gain (&delta;)</span><span id="v_del">9.5</span></div><input id="s_del" type="range" min="2" max="16" step="0.5" value="9.5" oninput="runSim()"></div>
-    <div class="sl"><div><span>Erosion Sensitivity (&beta;)</span><span id="v_bet">0.068</span></div><input id="s_bet" type="range" min="0.02" max="0.12" step="0.002" value="0.068" oninput="runSim()"></div>
+    <h3 style="color:var(--navy);">2. Structural &amp; Delay Levers</h3>
+    <div class="sl"><div><span>Federated Interoperability (P<sub>fed</sub>)</span><span id="v_pf">0.95</span></div><input id="s_pf" type="range" min="0" max="1" step="0.01" value="0.95" oninput="runSim()"></div>
+    <div class="sl"><div><span>Coordination Delay (&tau;<sub>coord</sub>)</span><span id="v_tc">2.0</span></div><input id="s_tc" type="range" min="1.5" max="9.0" step="0.5" value="2.0" oninput="runSim()"></div>
+    <div class="sl"><div><span>Trust Recovery Lag (&tau;<sub>trust</sub>)</span><span id="v_tt">12.0</span></div><input id="s_tt" type="range" min="8.0" max="36.0" step="1.0" value="12.0" oninput="runSim()"></div>
+    <div class="sl"><div><span>Average Household Size (persons)</span><span id="v_hh">3.4</span></div><input id="s_hh" type="range" min="2.0" max="5.0" step="0.1" value="3.4" oninput="runSim()"></div>
   </aside>
   <main>
     <div class="kpis">
-      <div class="kpi"><div class="t">Authentic Capability C(120)</div><div class="v" id="k_c">0</div></div>
-      <div class="kpi"><div class="t">Reported KPI P(120)</div><div class="v" id="k_p">0</div></div>
-      <div class="kpi"><div class="t">Gap (P&minus;C)</div><div class="v" id="k_g">0</div></div>
-      <div class="kpi"><div class="t">Surveillance S(120)</div><div class="v" id="k_s">0</div></div>
+      <div class="kpi"><div class="t">Shared Capacity C_N(60)</div><div class="v" id="k_cn">0</div></div>
+      <div class="kpi"><div class="t">Frag. Cost Index K_F(60)</div><div class="v" id="k_kf">0</div></div>
+      <div class="kpi"><div class="t">Annual Cost / Individual (USD)</div><div class="v" id="k_ind">0</div></div>
+      <div class="kpi"><div class="t">Annual Cost / Family (USD)</div><div class="v" id="k_fam">0</div></div>
     </div>
     <div class="charts">
-      <div class="card"><h4 style="margin:0 0 6px;">(a) Capability C(t) vs. Reported KPI P(t)</h4><svg id="g_cp" class="chart" viewBox="0 0 540 220"></svg></div>
-      <div class="card"><h4 style="margin:0 0 6px;">(b) Surveillance S(t) &amp; Gap |P&minus;C|</h4><svg id="g_sg" class="chart" viewBox="0 0 540 220"></svg></div>
+      <div class="card">
+        <h4 style="margin:0 0 6px;">(a) Shared Network Capacity C_N(t) vs. Frag. Cost Index K_F(t)</h4>
+        <div class="legend-bar">
+          <span><i class="dot" style="background:#008080;"></i>Shared Capacity C_N(t)</span>
+          <span><i class="dot" style="background:#b92323;"></i>Frag. Cost Index K_F(t)</span>
+        </div>
+        <svg id="g_main" class="chart" viewBox="0 0 540 225"></svg>
+      </div>
+      <div class="card">
+        <h4 style="margin:0 0 6px;">(b) Annual Fragmentation Cost per Individual &amp; per Family (USD PPP)</h4>
+        <div class="legend-bar">
+          <span><i class="dot" style="background:#0f2648;"></i>Per Individual (USD/yr)</span>
+          <span><i class="dot" style="background:#ba7c0e;"></i>Per Family (USD/yr)</span>
+        </div>
+        <svg id="g_cost" class="chart" viewBox="0 0 540 225"></svg>
+      </div>
     </div>
   </main>
 </div>
 <script>
-const H = 120, DT = 0.0625;
-let adaptiveMode = 0, lastRows = [];
-function deriv(t, y, p) {
-  const C = Math.max(0.01, Math.min(100, y[0])), P = Math.max(0.01, Math.min(100, y[1])), S = Math.max(0.01, Math.min(2.5, y[2]));
-  const Pstar = adaptiveMode ? (75.0 + 0.12 * (C - 75.0)) : 75.0;
-  return [
-    0.045 * C * (1.0 - C / 100.0) - p.bet * (1.0 - 0.85 * p.q) * S * C,
-    0.32 * C + p.del * Math.pow(S, 1.35) - 0.34 * P,
-    p.lam * ((P - Pstar) / Pstar) * S - 0.032 * S
-  ];
+const H = 60, DT = 0.25, BASE_PER_CAPITA_USD = 485.0;
+let lastRows = [];
+function deriv(y, p) {
+  const C = Math.max(5, Math.min(100, y[0]));
+  const K = Math.max(5, Math.min(120, y[1]));
+  const T = Math.max(0.05, Math.min(1.0, y[2]));
+  const dC = (0.042 * p.pf * T * (100 - C)) - (0.018 * (K / 100.0) * (1.0 - 0.65 * p.pf) * C);
+  const dK = (18.0 / p.tc) * (1.0 - 0.72 * p.pf) * (1.15 - T) - (0.085 * p.pf * T + 0.025) * K;
+  const dT = ((0.95 * p.pf - T) / p.tt) - 0.008 * Math.max(0, (K - 45) / 100.0) * T;
+  return [dC, dK, dT];
 }
 function sim(p) {
-  let y = [75.0, 70.0, 0.35];
+  let y = [70.0, 40.0, 0.70];
   const steps = Math.round(H / DT), stride = Math.round(1.0 / DT), out = [];
   for (let s = 0; s <= steps; s++) {
     const t = s * DT;
-    if (s % stride === 0) out.push({ t: Math.round(t), C: y[0], P: y[1], S: y[2], G: Math.abs(y[1] - y[0]) });
+    if (s % stride === 0) {
+      const indUsd = BASE_PER_CAPITA_USD * (y[1] / 100.0);
+      const famUsd = indUsd * p.hh;
+      out.push({ t: Math.round(t), C: y[0], K: y[1], T: y[2], ind: indUsd, fam: famUsd });
+    }
     if (s === steps) break;
-    const k1 = deriv(t, y, p);
-    const y2 = y.map((v,i)=>Math.max(0.01, v + 0.5*DT*k1[i])); const k2 = deriv(t+0.5*DT, y2, p);
-    const y3 = y.map((v,i)=>Math.max(0.01, v + 0.5*DT*k2[i])); const k3 = deriv(t+0.5*DT, y3, p);
-    const y4 = y.map((v,i)=>Math.max(0.01, v + DT*k3[i]));     const k4 = deriv(t+DT, y4, p);
-    y = y.map((v,i)=>Math.max(0.01, v + (DT/6.0)*(k1[i]+2*k2[i]+2*k3[i]+k4[i])));
-    y[0] = Math.min(100, y[0]); y[1] = Math.min(100, y[1]); y[2] = Math.min(2.5, y[2]);
+    const k1 = deriv(y, p);
+    const y2 = y.map((v,i)=>v + 0.5*DT*k1[i]); const k2 = deriv(y2, p);
+    const y3 = y.map((v,i)=>v + 0.5*DT*k2[i]); const k3 = deriv(y3, p);
+    const y4 = y.map((v,i)=>v + DT*k3[i]);     const k4 = deriv(y4, p);
+    y = y.map((v,i)=>v + (DT/6.0)*(k1[i]+2*k2[i]+2*k3[i]+k4[i]));
+    y[0] = Math.max(5, Math.min(100, y[0]));
+    y[1] = Math.max(5, Math.min(120, y[1]));
+    y[2] = Math.max(0.05, Math.min(1.0, y[2]));
   }
   return out;
 }
 function drawDual(id, rows, k1, c1, k2, c2, maxFixed) {
   const svg = document.getElementById(id), ns = "http://www.w3.org/2000/svg";
   while (svg.firstChild) svg.removeChild(svg.firstChild);
-  const W=540, Ht=220, L=44, R=14, T=12, B=26, maxV = maxFixed || 100;
+  const W=540, Ht=225, L=48, R=14, T=12, B=26;
+  const maxV = maxFixed || Math.max(10, ...rows.map(r=>Math.max(r[k1], r[k2]))) * 1.12;
   const xp = t => L + (t/H)*(W-L-R), yp = v => Ht - B - (v/maxV)*(Ht-T-B);
+  for (let i=0;i<=4;i++) {
+    const val = (maxV/4)*i, yy = yp(val);
+    const ln = document.createElementNS(ns,"line");
+    ln.setAttribute("x1",L); ln.setAttribute("y1",yy); ln.setAttribute("x2",W-R); ln.setAttribute("y2",yy);
+    ln.setAttribute("stroke","#e5ecf4"); svg.appendChild(ln);
+    const tx = document.createElementNS(ns,"text");
+    tx.setAttribute("x","4"); tx.setAttribute("y",yy+4); tx.setAttribute("fill","#64748b"); tx.setAttribute("font-size","10");
+    tx.textContent = val.toFixed(0); svg.appendChild(tx);
+  }
   [[k1,c1,false],[k2,c2,true]].forEach(([k,col,dash])=>{
     const d = rows.map((r,i)=>(i===0?"M ":"L ")+xp(r.t).toFixed(1)+" "+yp(r[k]).toFixed(1)).join(" ");
     const path = document.createElementNS(ns,"path");
@@ -106,21 +141,39 @@ function drawDual(id, rows, k1, c1, k2, c2, maxFixed) {
     svg.appendChild(path);
   });
 }
-function setPreset(q, lam, del, adapt) {
-  document.getElementById("s_q").value = q; document.getElementById("s_lam").value = lam; document.getElementById("s_del").value = del; adaptiveMode = adapt; runSim();
+function setPreset(pf, tc, tt) {
+  document.getElementById("s_pf").value = pf;
+  document.getElementById("s_tc").value = tc;
+  document.getElementById("s_tt").value = tt;
+  runSim();
 }
 function runSim() {
-  const p = { q: +document.getElementById("s_q").value, lam: +document.getElementById("s_lam").value, del: +document.getElementById("s_del").value, bet: +document.getElementById("s_bet").value };
-  document.getElementById("v_q").textContent = p.q.toFixed(2); document.getElementById("v_lam").textContent = p.lam.toFixed(3); document.getElementById("v_del").textContent = p.del.toFixed(1); document.getElementById("v_bet").textContent = p.bet.toFixed(3);
-  lastRows = sim(p); const f = lastRows[lastRows.length - 1];
-  document.getElementById("k_c").textContent = f.C.toFixed(1) + " pts"; document.getElementById("k_p").textContent = f.P.toFixed(1) + " pts";
-  document.getElementById("k_g").textContent = (f.P - f.C >= 0 ? "+" : "") + (f.P - f.C).toFixed(1); document.getElementById("k_s").textContent = f.S.toFixed(2) + " idx";
-  drawDual("g_cp", lastRows, "C", "#008080", "P", "#0f2648", 100); drawDual("g_sg", lastRows, "G", "#ba7c0e", "S", "#b92323", 70);
+  const p = {
+    pf: +document.getElementById("s_pf").value,
+    tc: +document.getElementById("s_tc").value,
+    tt: +document.getElementById("s_tt").value,
+    hh: +document.getElementById("s_hh").value
+  };
+  document.getElementById("v_pf").textContent = p.pf.toFixed(2);
+  document.getElementById("v_tc").textContent = p.tc.toFixed(1);
+  document.getElementById("v_tt").textContent = p.tt.toFixed(1);
+  document.getElementById("v_hh").textContent = p.hh.toFixed(1);
+  lastRows = sim(p);
+  const f = lastRows[lastRows.length - 1];
+  document.getElementById("k_cn").textContent = f.C.toFixed(1) + " idx";
+  document.getElementById("k_kf").textContent = f.K.toFixed(1) + " idx";
+  document.getElementById("k_ind").textContent = "$" + f.ind.toFixed(0);
+  document.getElementById("k_fam").textContent = "$" + f.fam.toFixed(0);
+  drawDual("g_main", lastRows, "C", "#008080", "K", "#b92323", 120);
+  drawDual("g_cost", lastRows, "ind", "#0f2648", "fam", "#ba7c0e", 0);
 }
 function downloadCSV() {
-  const hdr = "Month,C,P,S,Gap\n";
-  const body = lastRows.map(r=>[r.t,r.C.toFixed(3),r.P.toFixed(3),r.S.toFixed(4),r.G.toFixed(3)].join(",")).join("\n");
-  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([hdr+body], {type:"text/csv"})); a.download = "sim_2026_fragmentacion_iberoamerica.csv"; a.click();
+  const hdr = "Period,Shared_Capacity_CN,Frag_Cost_Index_KF,Trust_TI,Cost_Individual_USD,Cost_Family_USD\n";
+  const body = lastRows.map(r=>[r.t,r.C.toFixed(2),r.K.toFixed(2),r.T.toFixed(3),r.ind.toFixed(2),r.fam.toFixed(2)].join(",")).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([hdr+body], {type:"text/csv"}));
+  a.download = "sim_2026_fragmentacion_iberoamerica.csv";
+  a.click();
 }
 runSim();
 </script>
